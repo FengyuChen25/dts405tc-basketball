@@ -1,0 +1,14 @@
+# Data & media (kept locally only)
+basketball_yolo/
+train/
+test/
+output/
+Demo Video.mp4
+*.7z
+Fengyu Chen_2575109_Model/
+
+# Model weights
+*.pt
+
+# Jupyter
+.ipynb_checkpoints/
