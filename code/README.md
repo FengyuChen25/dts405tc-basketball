@@ -26,7 +26,7 @@ All packages are pre-installed in the `basketball` conda environment on D drive.
 code/
 ├── README.md                        # This file
 ├── basketball_pipeline.ipynb        # Main notebook (full pipeline)
-└── select_reference_points.py      # Helper to pick homography reference points
+└── select_reference_points.ipynb   # Helper to pick homography reference points
 ```
 
 ## How to Run
@@ -37,7 +37,7 @@ code/
 from the demo video for homography computation:
 
 ```bash
-python select_reference_points.py
+jupyter notebook select_reference_points.ipynb
 ```
 
 This opens the demo video and lets you click on 4-6 clear court markings (line intersections,
@@ -72,7 +72,7 @@ Note: COCO-pretrained model does NOT detect "referee" or "others" — it will on
 
 ## Dataset
 
-- **Source:** `D:/BasketBall/basketball_yolo/`
+- **Source:** `../basketball_yolo/` (relative to `code/`; the dataset itself is not in this repo)
 - **Classes:** player(0), ball(1), referee(2), others(3)
 - **Train:** 400 images (clip1, 80%)
 - **Val:** 100 images (clip1, 20%)
@@ -90,7 +90,7 @@ only annotates: player, ball, referee, others. There is no "hoop" class in the t
 
 ## Output Files
 
-All outputs are saved to `D:/BasketBall/output/`:
+All outputs are saved to `../output/` (relative to `code/`):
 - `training_curves.png`: Loss & metric curves
 - `evaluation_metrics.png`: Bar chart of test set metrics
 - `detection_results.png`: Sample detection visualizations
