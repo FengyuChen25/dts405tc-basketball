@@ -34,7 +34,8 @@ code/
 ### Step 1: Select Reference Points
 
 **Critical:** Before running the full pipeline, you must select proper court reference points
-from the demo video for homography computation:
+from the demo video for homography computation (`Demo Video.mp4`, not included in this repo —
+see root README):
 
 ```bash
 jupyter notebook select_reference_points.ipynb

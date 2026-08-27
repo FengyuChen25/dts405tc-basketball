@@ -1,124 +1,23 @@
-# YOLO Dataset README
+# DTS405TC Coursework 2 — Basketball Computer Vision Pipeline
 
-## Overview
+YOLO-based detection of players, ball and referee on basketball videos, with homography-based court mapping and a full video processing pipeline. See `code/` for the main notebook and run instructions.
 
-This dataset is provided for YOLO-style object detection.
+## Structure
 
-Current structure:
-
-```text
-dataset/
-├─ train/
-│  └─ clip1.zip
-└─ test/
-   ├─ clip2.zip
-   ├─ clip3.zip
-   └─ clip4.zip
+```
+code/
+├── README.md                     # setup & how to run
+├── basketball_pipeline.ipynb     # main notebook (full pipeline)
+├── select_reference_points.ipynb # helper to pick court reference points
+└── reference_points.json         # points selected from the demo video
 ```
 
-After extraction, each clip usually contains:
+## Data (not in this repository)
 
-```text
-clipX/
-├─ classes.txt
-├─ notes.json
-├─ images/
-└─ labels/
-```
+The original dataset (~14 GB of video clips, images and YOLO labels), the demo video, trained weights and output artifacts are course-provided / generated locally and are **not included** in this repo (see `.gitignore`). To reproduce:
 
-## Classes
+1. Place the dataset at `basketball_yolo/` (repo root), in the standard YOLO layout (`images/` + `labels/`, split into `train`/`val`/`test`).
+2. Place the demo video at the repo root as `Demo Video.mp4`.
+3. Outputs are written to `output/`; the pretrained `yolo11n.pt` downloads automatically via Ultralytics.
 
-The class order is:
-
-```text
-0 player
-1 ball
-2 referee
-3 others
-```
-
-Keep this order unchanged in all YOLO configs and labels.
-
-## Label Format
-
-Each image should match one label file with the same base name:
-
-```text
-images/0001.jpg
-labels/0001.txt
-```
-
-YOLO label format:
-
-```text
-class_id x_center y_center width height
-```
-
-The coordinates are normalized values.
-
-## Recommended YOLO Layout
-
-For training, reorganize the extracted data into a standard YOLO structure:
-
-```text
-basketball_yolo/
-├─ images/
-│  ├─ train/
-│  ├─ val/
-│  └─ test/
-├─ labels/
-│  ├─ train/
-│  ├─ val/
-│  └─ test/
-└─ data.yaml
-```
-
-Suggested usage for this dataset:
-
-- use `clip1` for `train` and `val`
-- use `clip2`, `clip3`, and `clip4` for `test` or extra evaluation
-
-## Example `data.yaml`
-
-```yaml
-path: E:/dataset/basketball_yolo
-train: images/train
-val: images/val
-test: images/test
-
-names:
-  0: player
-  1: ball
-  2: referee
-  3: others
-```
-
-## Training
-
-Example with Ultralytics YOLO:
-
-```bash
-yolo detect train data=E:/dataset/basketball_yolo/data.yaml model=yolov8n.pt epochs=50 imgsz=640
-```
-
-## Evaluation
-
-Example evaluation command:
-
-```bash
-yolo detect val model=runs/detect/train/weights/best.pt data=E:/dataset/basketball_yolo/data.yaml
-```
-
-Common reported metrics:
-
-- `Precision`
-- `Recall`
-- `mAP@0.5`
-- `mAP@0.5:0.95`
-
-## Notes
-
-- Ignore or remove files starting with `._`; they are usually macOS metadata files.
-- Make sure every image has a matching label file.
-- Some clips contain `.jpg` images, while `clip4` includes `.png` images.
-- Keep image and label file names strictly aligned.
+Class order: `0 player, 1 ball, 2 referee, 3 others` (the dataset has no hoop class — see `code/README.md`).
